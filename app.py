@@ -3,9 +3,9 @@ import pandas as pd
 import numpy as np
 
 # Configuración visual minimalista y de ancho completo
-st.set_page_config(page_title="Auditoría EPA M5 / 201A", page_icon="🔬", layout="wide")
+st.set_page_config(page_title="Auditoría EPA M5", layout="wide")
 
-st.title("🔬 Motor de Calibración Isocinética EPA (M5 / 201A)")
+st.title("Motor de Calibración Isocinética EPA (M5 / 201A)")
 st.markdown("### Plataforma de Auditoría Termodinámica para Consolas de Muestreo")
 st.divider()
 
@@ -44,7 +44,7 @@ df_cargado = st.data_editor(
 )
 
 # --- SECCIÓN 3: DISPARADOR DE CÁLCULO ---
-if st.button("⚡ PROCESAR AUDITORÍA METROLÓGICA", type="primary"):
+if st.button("PROCESAR AUDITORÍA METROLÓGICA", type="primary"):
    
     # Extracción matricial hacia float64 puro
     Vw = df_cargado["Vol_Patron_ft3"].values.astype(np.float64)
