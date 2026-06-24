@@ -5,7 +5,7 @@ import numpy as np
 # Configuración visual minimalista y de ancho completo
 st.set_page_config(page_title="Auditoría EPA M5", layout="wide")
 
-st.title("Motor de Calibración Isocinética EPA (M5 / 201A)")
+st.title("Motor de Calibración Isocinética EPA")
 st.markdown("### Plataforma de Auditoría Termodinámica para Consolas de Muestreo")
 st.divider()
 
