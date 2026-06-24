@@ -101,5 +101,5 @@ if st.button("⚡ PROCESAR AUDITORÍA METROLÓGICA", type="primary"):
     })
     st.dataframe(tabla_salida, use_container_width=True, hide_index=True)
    
-    if no aprobado:
+    if not aprobado:
         st.error("⚠️ ADVERTENCIA METROLÓGICA: La consola no mantiene la linealidad exigida por el Método 5 de la EPA. El equipo requiere mantenimiento mecánico en las levas o corrección de fugas antes de salir a campo.")
