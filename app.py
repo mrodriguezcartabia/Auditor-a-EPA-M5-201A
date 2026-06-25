@@ -3,18 +3,18 @@ import pandas as pd
 import numpy as np
 
 # Configuración visual minimalista y de ancho completo
-st.set_page_config(page_title="Auditoría EPA M5", layout="wide")
+st.set_page_config(page_title="Auditoría EPA", layout="wide")
 
-st.title("Motor de Calibración Isocinética EPA")
-st.markdown("### Plataforma de Auditoría Termodinámica para Consolas de Muestreo")
+st.title("Motor de calibración isocinética EPA")
+st.markdown("### Plataforma de auditoría termodinámica para consolas de muestreo")
 st.divider()
 
 # --- SECCIÓN 1: INGRESO DE ESTADO ---
-st.subheader("1. Variable de Entorno")
+st.subheader("Variable de entorno")
 col_pb, _ = st.columns([1, 3])
 with col_pb:
     pb_input = st.number_input(
-        "Presión Barométrica del día (Pb) [in. Hg]:",
+        "Presión barométrica del día (Pb) [in. Hg]:",
         value=29.92, format="%.2f", step=0.01,
         help="Presión absoluta del laboratorio durante el ensayo."
     )
@@ -22,8 +22,8 @@ with col_pb:
 st.divider()
 
 # --- SECCIÓN 2: MATRIZ DE DATOS (ESTILO EXCEL) ---
-st.subheader("2. Matriz Bruta de Calibración (5 Puntos)")
-st.caption("Tip de uso: Tipea los datos o haz Ctrl+C en tu Excel y Ctrl+V directamente sobre esta tabla.")
+st.subheader("Matriz bruta de calibración (5 puntos)")
+st.caption("Tip de uso: tipea los datos o haz Ctrl+C en tu Excel y Ctrl+V directamente sobre esta tabla.")
 
 # Matriz sintética precargada con los valores exactos que dan DeltaH@ = 1.84
 datos_por_defecto = pd.DataFrame({
@@ -35,7 +35,7 @@ datos_por_defecto = pd.DataFrame({
     "Tiempo_min": [12.8518, 9.0854, 14.8033, 12.8199, 11.4512]
 })
 
-# El "As bajo la manga": una grilla editable en pantalla
+# Grilla editable en pantalla
 df_cargado = st.data_editor(
     datos_por_defecto,
     num_rows="fixed",
@@ -74,25 +74,25 @@ if st.button("PROCESAR AUDITORÍA METROLÓGICA", type="primary"):
     s_Y = float(np.std(Y_vec, ddof=1))
 
     st.divider()
-    st.subheader("3. Dictamen Oficial de Calibración")
+    st.subheader("Dictamen oficial de calibración")
 
     # Renderizado de métricas de alto impacto
     m1, m2, m3, m4 = st.columns(4)
    
-    m1.metric("Factor Consola (Y)", f"{Y_promedio:.4f}", help="Debe estar entre 0.95 y 1.05")
+    m1.metric("Factor consola (Y)", f"{Y_promedio:.4f}", help="Debe estar entre 0.95 y 1.05")
    
     color_desvio = "normal" if aprobado else "inverse"
     m2.metric(
-        "Máx Desvío de Y",
+        "Máximo desvío de Y",
         f"{max_desvio_Y:.4f}",
         delta="CUMPLE NORMA (≤0.02)" if aprobado else "RECHAZADO (>0.02)",
         delta_color=color_desvio
     )
    
-    m3.metric("Placa Orificio (ΔH@)", f"{dH_arroba_promedio:.2f} in.", help="Calibración del medidor de caudal.")
+    m3.metric("Placa orificio (ΔH@)", f"{dH_arroba_promedio:.2f} in.", help="Calibración del medidor de caudal.")
     m4.metric("Incertidumbre Est. s(Y)", f"{s_Y:.5f}", help="Desviación estándar muestral del factor Y.")
 
-    st.markdown("#### Desglose de Puntos Individuales")
+    st.markdown("#### Desglose de puntos individuales")
     tabla_salida = pd.DataFrame({
         "Punto ΔH": dH,
         "Factor Y_i calculado": np.round(Y_vec, 4),
@@ -102,4 +102,4 @@ if st.button("PROCESAR AUDITORÍA METROLÓGICA", type="primary"):
     st.dataframe(tabla_salida, use_container_width=True, hide_index=True)
    
     if not aprobado:
-        st.error("⚠️ ADVERTENCIA METROLÓGICA: La consola no mantiene la linealidad exigida por el Método 5 de la EPA. El equipo requiere mantenimiento mecánico en las levas o corrección de fugas antes de salir a campo.")
+        st.error("ADVERTENCIA METROLÓGICA: La consola no mantiene la linealidad exigida por el Método 5 de la EPA. El equipo requiere mantenimiento mecánico en las levas o corrección de fugas antes de salir a campo.")
